@@ -122,13 +122,17 @@
     NSMutableArray<AirbridgeTrackingBlocklist *> *blocklist = [NSMutableArray array];
     for (id entry in list(@"trackingBlocklist")) {
         if (![entry isKindOfClass:NSString.class]) { continue; }
-        NSString *value = [entry stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet].localizedLowercaseString;
+        NSString *value = [entry stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet].lowercaseString;
         if ([value isEqualToString:@"idfa"]) {
             [blocklist addObject:AirbridgeTrackingBlocklist.idfa];
         } else if ([value isEqualToString:@"idfv"]) {
             [blocklist addObject:AirbridgeTrackingBlocklist.idfv];
         } else if ([value isEqualToString:@"skadnetwork"]) {
             [blocklist addObject:AirbridgeTrackingBlocklist.skAdNetwork];
+        } else if ([value isEqualToString:@"deviceipv4"]) {
+            [blocklist addObject:AirbridgeTrackingBlocklist.deviceIPv4];
+        } else if ([value isEqualToString:@"deviceipv6"]) {
+            [blocklist addObject:AirbridgeTrackingBlocklist.deviceIPv6];
         }
     }
     if (list(@"trackingBlocklist") != nil) { [builder setTrackingBlocklist:blocklist]; }
@@ -153,7 +157,7 @@
     }
     [builder setSDKAttributes:@{
         @"wrapperName": @"airbridge-unity-sdk",
-        @"wrapperVersion": @"4.13.0"
+        @"wrapperVersion": @"4.14.0"
     }];
     if (number(@"isHandleAirbridgeDeeplinkOnly")) {
         [builder setSDKWrapperOption:@{

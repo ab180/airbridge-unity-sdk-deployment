@@ -37,7 +37,17 @@ public enum AirbridgeTrackingBlocklist
     /// <summary>
     /// Google Play App Set ID (developer-scoped identifier for analytics). Android only.
     /// </summary>
-    AppSetID
+    AppSetID,
+
+    /// <summary>
+    /// Device IPv4 address.
+    /// </summary>
+    DeviceIPv4,
+
+    /// <summary>
+    /// Device IPv6 address.
+    /// </summary>
+    DeviceIPv6
 }
 
 internal static class AirbridgeTrackingBlocklistExtension
@@ -50,6 +60,8 @@ internal static class AirbridgeTrackingBlocklistExtension
         nameof(AirbridgeTrackingBlocklist.GAID),
         nameof(AirbridgeTrackingBlocklist.OAID),
         nameof(AirbridgeTrackingBlocklist.FAID),
-        nameof(AirbridgeTrackingBlocklist.AppSetID)
+        nameof(AirbridgeTrackingBlocklist.AppSetID),
+        nameof(AirbridgeTrackingBlocklist.DeviceIPv4),
+        nameof(AirbridgeTrackingBlocklist.DeviceIPv6)
     };
 }

@@ -37,6 +37,12 @@ void native_blockTrackingItem(int item) {
         case 2:
             blocklistItem = AirbridgeTrackingBlocklist.skAdNetwork;
             break;
+        case 3:
+            blocklistItem = AirbridgeTrackingBlocklist.deviceIPv4;
+            break;
+        case 4:
+            blocklistItem = AirbridgeTrackingBlocklist.deviceIPv6;
+            break;
         default:
             return;
     }
@@ -54,6 +60,12 @@ void native_allowTrackingItem(int item) {
             break;
         case 2:
             blocklistItem = AirbridgeTrackingBlocklist.skAdNetwork;
+            break;
+        case 3:
+            blocklistItem = AirbridgeTrackingBlocklist.deviceIPv4;
+            break;
+        case 4:
+            blocklistItem = AirbridgeTrackingBlocklist.deviceIPv6;
             break;
         default:
             return;

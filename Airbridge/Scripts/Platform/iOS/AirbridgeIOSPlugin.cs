@@ -54,6 +54,8 @@ internal partial class AirbridgeIOSPlugin : IAirbridgePlugin
             case AirbridgeTrackingBlocklist.IDFA: return 0;
             case AirbridgeTrackingBlocklist.IDFV: return 1;
             case AirbridgeTrackingBlocklist.SKAdNetwork: return 2;
+            case AirbridgeTrackingBlocklist.DeviceIPv4: return 3;
+            case AirbridgeTrackingBlocklist.DeviceIPv6: return 4;
         }
 
         return -1;
